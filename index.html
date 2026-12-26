@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>✦ - ARCHIVE-FICTIONAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDMincho:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#f5f0f0;font-family:"BIZ UDMincho",serif;text-align:center}
+.hero{width:100%;max-height:52vh;object-fit:cover;display:block}
+h1{letter-spacing:.18em;font-size:clamp(22px,5vw,40px);margin:28px 12px 8px}
+.heart{color:#8b0000;font-size:22px}
+nav{display:flex;flex-direction:column;gap:14px;align-items:center;margin:34px auto 60px}
+button,a.btn{background:#000;color:#fff;border:1px solid #555;padding:14px 0;width:min(320px,86vw);letter-spacing:.3em;font-family:inherit;font-size:16px;cursor:pointer;text-decoration:none}
+button:hover,a.btn:hover{border-color:#8b0000;color:#ffb3b3}
+section{display:none;max-width:760px;margin:0 auto 70px;padding:0 18px;text-align:left}
+section.active{display:block}
+h2{text-align:center;letter-spacing:.3em}
+.empty{color:#aaa;text-align:center;margin:40px 0}
+.back{display:block;margin:30px auto}
+footer{color:#777;padding:30px;letter-spacing:.2em;font-size:12px}
+</style>
+</head>
+<body>
+<img class="hero" src="hero.jpg" alt="">
+<h1>✦ - ARCHIVE-FICTIONAL</h1>
+<div class="heart">♥</div>
+<nav id="menu">
+<button onclick="show('works')">WORKS</button>
+<button onclick="show('stories')">STORIES</button>
+<button onclick="show('blog')">BLOG</button>
+</nav>
+<section id="works"><h2>+ WORKS +</h2><p class="empty">まだ作品が登録されていません</p><button class="back" onclick="show('home')">HOME</button></section>
+<section id="stories"><h2>+ STORIES +</h2><p class="empty">まだ短編小説が登録されていません</p><button class="back" onclick="show('home')">HOME</button></section>
+<section id="blog"><h2>+ BLOG +</h2><p class="empty">まだ記事がありません</p><button class="back" onclick="show('home')">HOME</button></section>
+<footer>✦ - ARCHIVE-FICTIONAL</footer>
+<script>
+function show(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('menu').style.display = id==='home' ? 'flex' : 'none';
+  if(id!=='home') document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
