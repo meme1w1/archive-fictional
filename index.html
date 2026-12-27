@@ -12,6 +12,8 @@ h2{text-align:center;letter-spacing:.3em}.pre{white-space:pre-wrap;line-height:1
 .strip{display:flex;gap:16px;overflow-x:auto;padding:10px 2px 20px;scroll-snap-type:x mandatory}
 .card{min-width:min(320px,82vw);border:1px solid #555;padding:18px;scroll-snap-align:start}
 .empty{color:#aaa;text-align:center}
+.cover{width:100%;max-width:420px;display:block;margin:14px auto;border:1px solid #555}
+.workBtn{height:auto;padding:14px}
 </style></head><body>
 <img class="hero" src="hero.jpg" alt=""><h1>✦ - ARCHIVE-FICTIONAL</h1><div class="heart">♥</div>
 <nav id="menu">
@@ -22,12 +24,15 @@ h2{text-align:center;letter-spacing:.3em}.pre{white-space:pre-wrap;line-height:1
 </nav>
 <section id="profile"><h2>+ PROFILE +</h2><div id="profileBody" class="pre"></div><button onclick="show('home')">HOME</button></section>
 <section id="works"><h2>+ WORKS +</h2><div id="worksBody"></div><button onclick="show('home')">HOME</button></section>
+<section id="workDetail"><h2 id="workTitle"></h2><div id="workBody"></div><button onclick="show('works')">WORKS</button></section>
 <section id="stories"><h2>+ STORIES +</h2><p class="empty">まだ短編小説が登録されていません</p><button onclick="show('home')">HOME</button></section>
 <section id="blog"><h2>+ BLOG +</h2><p class="empty">まだ記事がありません</p><button onclick="show('home')">HOME</button></section>
 <script>
 function show(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById('menu').style.display=id==='home'?'flex':'none';if(id!=='home')document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
-fetch('data.json').then(r=>r.json()).then(d=>{
+let DATA;
+function openWork(i){const w=DATA.works[i];document.getElementById('workTitle').textContent='+ '+w.title+' +';document.getElementById('workBody').innerHTML=`${w.cover?`<img class="cover" src="${w.cover}" alt="${w.title}">`:''}<p>${w.intro}</p><p>← 横にスクロール →</p><div class="strip">${w.characters.map(c=>`<div class="card"><h4>${c.name}</h4><div class="pre">${c.shortDetail}</div></div>`).join('')}</div>`;show('workDetail')}
+fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;
  document.getElementById('profileBody').textContent=d.profile.body;
- document.getElementById('worksBody').innerHTML=d.works.map(w=>`<h3>${w.title}</h3><p>${w.intro}</p><p>← 横にスクロール →</p><div class="strip">${w.characters.map(c=>`<div class="card"><h4>${c.name}</h4><div class="pre">${c.shortDetail}</div></div>`).join('')}</div>`).join('');
+ document.getElementById('worksBody').innerHTML=d.works.map((w,i)=>`${w.cover?`<img class="cover" src="${w.cover}" alt="${w.title}" onclick="openWork(${i})">`:''}<button onclick="openWork(${i})">${w.title}</button><p>${w.intro}</p>`).join('');
 });
 </script></body></html>
